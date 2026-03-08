@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 210 40% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 11%;
+
+    --primary: 187 72% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 25% 93%;
+    --secondary-foreground: 210 40% 11%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 15% 46%;
+
+    --accent: 187 50% 92%;
+    --accent-foreground: 187 72% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 187 72% 38%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom tokens */
+    --risk-low: 152 60% 42%;
+    --risk-medium: 38 92% 50%;
+    --risk-high: 0 72% 51%;
+    --surface-glass: 210 20% 98% / 0.8;
+    --gradient-clinical: linear-gradient(135deg, hsl(187 72% 38%), hsl(200 80% 45%));
+    --gradient-hero: linear-gradient(160deg, hsl(210 20% 98%), hsl(187 50% 95%));
+    --shadow-card: 0 1px 3px hsl(210 20% 11% / 0.06), 0 1px 2px hsl(210 20% 11% / 0.04);
+    --shadow-elevated: 0 10px 25px -5px hsl(210 20% 11% / 0.08), 0 8px 10px -6px hsl(210 20% 11% / 0.04);
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  .dark {
+    --background: 210 30% 8%;
+    --foreground: 210 20% 93%;
+
+    --card: 210 28% 12%;
+    --card-foreground: 210 20% 93%;
+
+    --popover: 210 28% 12%;
+    --popover-foreground: 210 20% 93%;
+
+    --primary: 187 72% 45%;
+    --primary-foreground: 210 30% 8%;
+
+    --secondary: 210 25% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 210 25% 15%;
+    --muted-foreground: 210 15% 55%;
+
+    --accent: 187 40% 18%;
+    --accent-foreground: 187 72% 60%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 20%;
+    --input: 210 25% 20%;
+    --ring: 187 72% 45%;
+
+    --sidebar-background: 210 30% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 187 72% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 25% 15%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 210 25% 18%;
+    --sidebar-ring: 187 72% 45%;
+
+    --risk-low: 152 60% 50%;
+    --risk-medium: 38 92% 55%;
+    --risk-high: 0 65% 55%;
+    --surface-glass: 210 30% 12% / 0.8;
+    --gradient-clinical: linear-gradient(135deg, hsl(187 72% 45%), hsl(200 80% 50%));
+    --gradient-hero: linear-gradient(160deg, hsl(210 30% 8%), hsl(210 28% 12%));
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.2), 0 1px 2px hsl(0 0% 0% / 0.15);
+    --shadow-elevated: 0 10px 25px -5px hsl(0 0% 0% / 0.3), 0 8px 10px -6px hsl(0 0% 0% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  .gradient-clinical {
+    background: var(--gradient-clinical);
+  }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+  .glass-surface {
+    background: hsl(var(--surface-glass));
+    backdrop-filter: blur(12px);
+  }
+}
